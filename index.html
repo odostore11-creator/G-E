@@ -10,6 +10,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* clean links: /cart.html, /product/p74 etc. bounce here as /?p=/cart — put the real path back in the address bar */
+(function(){ var m = location.search.match(/[?&]p=([^&]*)/); if(m){ try{ history.replaceState(null, "", decodeURIComponent(m[1]) + location.hash); }catch(e){} } })();
+</script>
 <title>G&amp;E</title>
 <meta name="description" content="G&amp;E — your corner for K-pop merch, made for the ones who don't just listen.">
 <meta name="theme-color" content="#2b1c46">
@@ -919,7 +923,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="header-center">
-    <a href="#home" class="logo" data-nav="home">G&amp;E</a>
+    <a href="/" class="logo" data-nav="home">G&amp;E</a>
   </div>
   <div class="header-right">
     <div class="search-wrap" id="searchWrap"><input type="text" id="searchInput" placeholder="Search BTS, hoodie, bag…" autocomplete="off" enterkeyhint="search"><button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button></div>
@@ -939,14 +943,14 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
 <aside class="side-menu" id="sideMenu">
   <span class="logo">G&amp;E</span>
   <nav>
-    <a href="#home" data-nav="home">Home</a>
-    <a href="#products" data-nav="products">All Products</a>
-    <a href="#announcements" data-nav="announcements">Announcements</a>
-    <a href="#story" data-nav="story">G&amp;E Story</a>
-    <a href="#rules" data-nav="rules">Rules</a>
-      <a href="#policies" data-nav="policies">Policies</a>
-    <a href="#contact" data-nav="contact">Contact Us</a>
-    <a href="#faq" data-nav="faq">FAQ / Q&amp;A</a>
+    <a href="/" data-nav="home">Home</a>
+    <a href="/products" data-nav="products">All Products</a>
+    <a href="/announcements" data-nav="announcements">Announcements</a>
+    <a href="/story" data-nav="story">G&amp;E Story</a>
+    <a href="/rules" data-nav="rules">Rules</a>
+      <a href="/policies" data-nav="policies">Policies</a>
+    <a href="/contact" data-nav="contact">Contact Us</a>
+    <a href="/faq" data-nav="faq">FAQ / Q&amp;A</a>
   </nav>
   <p class="cat-label">SHOP BY</p>
   <div class="categories" id="menuCategories"></div>
@@ -959,27 +963,27 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
 </aside>
 
 <nav class="tabbar" id="tabbar" aria-label="Quick navigation">
-  <a href="#home" data-nav="home" data-tab="home">
+  <a href="/" data-nav="home" data-tab="home">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
     <span>Home</span>
   </a>
-  <a href="#products" data-nav="products" data-tab="products">
+  <a href="/products" data-nav="products" data-tab="products">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
     <span>Shop</span>
   </a>
-  <a href="#contact" data-nav="contact" data-tab="contact">
+  <a href="/contact" data-nav="contact" data-tab="contact">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Contact</span>
   </a>
-  <a href="#cart" data-nav="cart" data-tab="cart">
+  <a href="/cart" data-nav="cart" data-tab="cart">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
     <span>Cart</span>
     <span class="tab-badge" id="tabCartCount">0</span>
   </a>
 </nav>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span class="toast-text"></span><a class="toast-link" href="#cart" data-nav="cart">View cart</a></div>
-<a class="gift-pill" id="giftPill" href="#cart" data-nav="cart" aria-label="Free tote bag progress"><span class="gp-ic" id="gpIc"></span><span class="gp-body"><span class="gp-txt" id="gpTxt"></span><span class="gp-track"><span class="gp-fill" id="gpFill"></span></span></span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span class="toast-text"></span><a class="toast-link" href="/cart" data-nav="cart">View cart</a></div>
+<a class="gift-pill" id="giftPill" href="/cart" data-nav="cart" aria-label="Free tote bag progress"><span class="gp-ic" id="gpIc"></span><span class="gp-body"><span class="gp-txt" id="gpTxt"></span><span class="gp-track"><span class="gp-fill" id="gpFill"></span></span></span></a>
 
 <main>
   <section class="page active" id="page-home">
@@ -991,7 +995,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
       <div class="wrap">
         <div class="ad-head">
           <div><span class="ad-eyebrow"><span class="ad-dot" aria-hidden="true"></span>As seen in our ad</span><h2 id="adStripTitle">Tap to shop what you just saw</h2></div>
-          <a class="ad-all" href="#products" data-nav="products">Shop all &rarr;</a>
+          <a class="ad-all" href="/products" data-nav="products">Shop all &rarr;</a>
         </div>
         <div class="ad-row" id="adRow"></div>
       </div>
@@ -1000,8 +1004,8 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
         <div class="hero-title"><h1>Original &amp; Imported<br>K-pop Merch</h1></div>
         <p class="copy">G&amp;E is a small K-pop shop for the ones who don't just listen — photocards, albums, keychains, bags and everything else your desk and your bag have been missing.</p>
         <div class="hero-cta">
-          <a class="btn" href="#products" data-nav="products">Shop All Products</a>
-          <a class="btn ghost" href="#announcements" data-nav="announcements">Latest Announcements</a>
+          <a class="btn" href="/products" data-nav="products">Shop All Products</a>
+          <a class="btn ghost" href="/announcements" data-nav="announcements">Latest Announcements</a>
         </div>
       </div>
     </div>
@@ -1103,7 +1107,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
         <div>
           <div class="edit-banner" id="editBanner">Editing order <strong id="editRef"></strong>. Add items from the shop, change quantities, then send the update with the button at the bottom. <button type="button" data-ord-cancel>Cancel editing</button></div>
           <div id="cartItemsList"></div>
-          <p class="cart-empty copy" id="cartEmptyMsg" style="display:none;">Your cart is empty. <a href="#products" data-nav="products" style="text-decoration:underline;">Browse products →</a></p>
+          <p class="cart-empty copy" id="cartEmptyMsg" style="display:none;">Your cart is empty. <a href="/products" data-nav="products" style="text-decoration:underline;">Browse products →</a></p>
         </div>
         <div>
           <div class="gift-bar" id="giftBar" style="display:none;">
@@ -1159,7 +1163,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
             </div>
 
             <div class="field"><label for="ord_notes">Notes (anything else)</label><textarea id="ord_notes" name="notes"></textarea></div>
-            <p class="form-note">By placing an order you agree to our <a href="#rules" data-nav="rules">Rules</a> and <a href="#policies" data-nav="policies">Policies</a>. We use your details only to process your order.</p>
+            <p class="form-note">By placing an order you agree to our <a href="/rules" data-nav="rules">Rules</a> and <a href="/policies" data-nav="policies">Policies</a>. We use your details only to process your order.</p>
             <button type="submit" class="btn full" id="orderSubmitBtn">Place Order</button>
             <div class="form-msg" id="orderMsg"></div>
           </form>
@@ -1185,7 +1189,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
           <div class="field"><label for="c_name">Name</label><input type="text" id="c_name" name="name" required></div>
           <div class="field"><label for="c_email">Email</label><input type="email" id="c_email" name="email" required></div>
           <div class="field"><label for="c_message">Message</label><textarea id="c_message" name="message" required></textarea></div>
-          <p class="form-note">We use your details only to reply to your message. See our <a href="#policies" data-nav="policies">Privacy policy</a>.</p>
+          <p class="form-note">We use your details only to reply to your message. See our <a href="/policies" data-nav="policies">Privacy policy</a>.</p>
           <button type="submit" class="btn full">Send Message</button>
           <div class="form-msg" id="contactMsg"></div>
         </form>
@@ -1289,12 +1293,12 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
   <section class="page" id="page-policies">
     <div class="wrap policy">
       <h1 class="page-title">POLICIES</h1>
-      <p class="copy">Last updated 18 October 2026. G&amp;E is an online K-pop shop based in Egypt. Questions about anything here: <a href="mailto:gandestore11@gmail.com" style="text-decoration:underline;">gandestore11@gmail.com</a>. Ordering rules (customs, shipping, deposits and cancellations) are on the <a href="#rules" data-nav="rules" style="text-decoration:underline;">Rules page</a>.</p>
+      <p class="copy">Last updated 18 October 2026. G&amp;E is an online K-pop shop based in Egypt. Questions about anything here: <a href="mailto:gandestore11@gmail.com" style="text-decoration:underline;">gandestore11@gmail.com</a>. Ordering rules (customs, shipping, deposits and cancellations) are on the <a href="/rules" data-nav="rules" style="text-decoration:underline;">Rules page</a>.</p>
       <nav class="policy-toc" aria-label="Policy sections">
-        <a href="#policies" data-scroll="pol-privacy">Privacy</a>
-        <a href="#policies" data-scroll="pol-cookies">Cookies and storage</a>
-        <a href="#policies" data-scroll="pol-terms">Terms</a>
-        <a href="#policies" data-scroll="pol-refunds">Cancellations and refunds</a>
+        <a href="/policies" data-scroll="pol-privacy">Privacy</a>
+        <a href="/policies" data-scroll="pol-cookies">Cookies and storage</a>
+        <a href="/policies" data-scroll="pol-terms">Terms</a>
+        <a href="/policies" data-scroll="pol-refunds">Cancellations and refunds</a>
       </nav>
       <h2 id="pol-privacy">Privacy policy</h2>
       <p class="copy"><strong>What we collect.</strong> When you place an order we collect your name, phone number, delivery address, city, the payment method you choose and any notes you add. Your WhatsApp number is optional. When you contact us we collect your name, email and message.</p>
@@ -1452,14 +1456,14 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     </div>
     <div class="footer-col">
       <h4>SITE</h4>
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#products" data-nav="products">All Products</a>
-      <a href="#announcements" data-nav="announcements">Announcements</a>
-      <a href="#story" data-nav="story">G&amp;E Story</a>
-      <a href="#rules" data-nav="rules">Rules</a>
-      <a href="#policies" data-nav="policies">Policies</a>
-      <a href="#contact" data-nav="contact">Contact Us</a>
-      <a href="#faq" data-nav="faq">FAQ / Q&amp;A</a>
+      <a href="/" data-nav="home">Home</a>
+      <a href="/products" data-nav="products">All Products</a>
+      <a href="/announcements" data-nav="announcements">Announcements</a>
+      <a href="/story" data-nav="story">G&amp;E Story</a>
+      <a href="/rules" data-nav="rules">Rules</a>
+      <a href="/policies" data-nav="policies">Policies</a>
+      <a href="/contact" data-nav="contact">Contact Us</a>
+      <a href="/faq" data-nav="faq">FAQ / Q&amp;A</a>
     </div>
     <div class="footer-col">
       <h4>CONTACT</h4>
@@ -1830,7 +1834,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
   }
   var WA_NUMBER = "201022478594";
   function waLink(text){ return "https://wa.me/" + WA_NUMBER + (text ? "?text=" + encodeURIComponent(text) : ""); }
-  function productURL(id){ return location.origin + location.pathname + "#" + id; }
+  function productURL(id){ return location.origin + "/product/" + id; }
   var BASE_TITLE = document.title;
 
   /* itemPrice(p): base/default price for a product (used for card thumbnails and
@@ -2246,7 +2250,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
         (src ? '<img src="' + escHTML(src) + '" alt="" loading="lazy" decoding="async"' + (GROUP_IMG[a] && pick ? ' data-fb="' + escHTML(primaryImg(pick)) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fb\')"' : '') + '>' : '') +
         '<span class="gt-body"><span class="gt-name">' + escHTML(a) + '</span><span class="gt-count">' + list.length + (list.length === 1 ? ' item' : ' items') + '</span></span></button>';
     });
-    tiles.push('<a class="gtile all" href="#products" data-nav="products"><span class="sp" aria-hidden="true">\u2726</span><span class="gt-body"><span class="gt-name">Shop All</span><span class="gt-count">' + PRODUCTS.length + ' items</span></span></a>');
+    tiles.push('<a class="gtile all" href="/products" data-nav="products"><span class="sp" aria-hidden="true">\u2726</span><span class="gt-body"><span class="gt-name">Shop All</span><span class="gt-count">' + PRODUCTS.length + ' items</span></span></a>');
     el.innerHTML = tiles.join("");
   }
 
@@ -2757,24 +2761,36 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     var modalOpen = modalOverlay.classList.contains("show"), modalState = modalOpen && history.state && history.state.modal;
     if(modalOpen) hideModal();
     showPage(page);
-    var want = "#" + page;
-    if(location.hash !== want || modalState){
+    var want = pagePath(page);
+    if(location.pathname !== want || location.hash || modalState){
       try{ if(replace || modalState) history.replaceState(null, "", want); else history.pushState(null, "", want); }catch(e){}
     }
   }
-  /* reads the address bar: #page shows a page, #p25 opens that product */
-  function route(){
+  /* clean links: / is home, /cart is a page, /product/p25 opens that product */
+  function pagePath(page){ return page === "home" ? "/" : "/" + page; }
+  function readLocation(){
     var h = location.hash.replace("#", "");
-    if(findProduct(h)){ if(currentPage === null) showPage("products"); openModal(h, true); return; }
-    if(modalOverlay.classList.contains("show")) hideModal();
-    var page = PAGES.indexOf(h) > -1 ? h : "home";
-    if(page !== currentPage) showPage(page);
+    if(h && (findProduct(h) || PAGES.indexOf(h) > -1)) return h;   /* old #cart / #p25 links still work */
+    var p = location.pathname.replace(/\/+$/, "").replace(/\.html$/, "").replace(/^\/(index)?/, "");
+    if(p.indexOf("product/") === 0) p = p.slice(8);
+    return p;
+  }
+  function route(){
+    var h = readLocation(), want;
+    if(findProduct(h)){ if(currentPage === null) showPage("products"); openModal(h, true); want = "/product/" + h; }
+    else {
+      if(modalOverlay.classList.contains("show")) hideModal();
+      var page = PAGES.indexOf(h) > -1 ? h : "home";
+      if(page !== currentPage) showPage(page);
+      want = pagePath(page);
+    }
+    if(location.pathname !== want || location.hash){ try{ history.replaceState(history.state, "", want); }catch(e){} }
   }
   document.addEventListener("click", function(e){
     var nav = e.target.closest("[data-nav]");
     if(nav){ e.preventDefault(); if(nav.hasAttribute("data-tab")) buzz(8); goTo(nav.getAttribute("data-nav")); }
   });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", route);
 
   /* ---------- side menu ---------- */
   var menuBtn = document.getElementById("menuBtn");
@@ -3192,7 +3208,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     if(!modalOverlay.classList.contains("show")) return;
     var viaHistory = !!(history.state && history.state.modal);
     hideModal();
-    try{ if(viaHistory) history.back(); else history.replaceState(null, "", "#" + (currentPage || "home")); }catch(e){}
+    try{ if(viaHistory) history.back(); else history.replaceState(null, "", pagePath(currentPage || "home")); }catch(e){}
   }
   document.getElementById("modalShare").addEventListener("click", function(){
     if(!modalProduct) return;
@@ -3204,7 +3220,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
   function openModal(id, fromRoute){
     modalProduct = findProduct(id);
     if(!modalProduct) return;
-    if(!fromRoute){ try{ history[modalOverlay.classList.contains("show") ? "replaceState" : "pushState"]({ modal:1 }, "", "#" + id); }catch(e){} }
+    if(!fromRoute){ try{ history[modalOverlay.classList.contains("show") ? "replaceState" : "pushState"]({ modal:1 }, "", "/product/" + id); }catch(e){} }
     document.title = modalProduct.name + " — G&E";
     trackRecent(id);
     syncModalWish();
@@ -3616,7 +3632,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     spot.addEventListener("click", function(){
       var now = Date.now();
       taps = taps.filter(function(t){ return now - t < 3000; }); taps.push(now);
-      if(taps.length >= 5){ taps = []; window.location.href = "admin.html"; }
+      if(taps.length >= 5){ taps = []; window.location.href = "/admin.html"; }
     });
   })();
   renderFeatured();
@@ -3635,7 +3651,6 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
   renderAnnouncements();
   observeReveals(document);
   route();
-  if(!location.hash){ try{ history.replaceState(null, "", "#home"); }catch(e){} }
 
 })();
 </script>
@@ -3781,7 +3796,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
 })();
 </script>
 <div class="storage-notice" id="storageNotice" role="region" aria-label="Storage notice">
-  <p>G&amp;E saves your cart, wishlist and recently viewed items on this device so the shop works. We use Google Fonts. No ad or marketing cookies. <a href="#policies" data-nav="policies">Read more</a></p>
+  <p>G&amp;E saves your cart, wishlist and recently viewed items on this device so the shop works. We use Google Fonts. No ad or marketing cookies. <a href="/policies" data-nav="policies">Read more</a></p>
   <button type="button" class="btn" id="storageNoticeBtn">Got it</button>
 </div>
 <script>
