@@ -274,7 +274,12 @@ async function loadProducts(){
     var html = await (await fetch("index.html", {cache:"no-store"})).text();
     var a = html.indexOf("var PRODUCTS = ["), b = html.indexOf("\n  ];", a);
     prodMap = [];
-    html.slice(a, b).split(/\{\s*id:"/).slice(1).forEach(function(c){
+    try{   /* Studio writes the list as plain JSON, one product per line */
+      JSON.parse(html.slice(a + "var PRODUCTS = ".length, b + 5).replace(/\s*;$/, "").trim()).forEach(function(p){
+        if(p && p.name) prodMap.push({id: p.id, name: p.name, cat: p.category || "", price: +p.price || 0, img: p.img || ""});
+      });
+    }catch(e){ prodMap = []; }
+    if(!prodMap.length) html.slice(a, b).split(/\{\s*id:"/).slice(1).forEach(function(c){
       var id = c.match(/^([^"]+)"/)[1], nm = c.match(/name:"((?:[^"\\]|\\.)*)"/), ct = c.match(/category:"([^"]*)"/), pr = c.match(/price:(\d+(?:\.\d+)?)/), im = c.match(/\bimg:"([^"]*)"/);
       if(!nm) return;
       var name = nm[1]; try{ name = JSON.parse('"' + name + '"'); }catch(e){}
