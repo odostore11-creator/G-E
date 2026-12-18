@@ -1641,7 +1641,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
      products, prices and photos (set img/images to real relative
      paths, e.g. IMG+"photocard-keychain-1.webp") whenever ready.
   ============================================================= */
-  /* Sold-out products, set from the admin page and loaded from the Worker */
+  /* Sold-out products, set from Studio and loaded from the Worker */
   var SOLDOUT = {};
   function isSoldOut(id){ return !!SOLDOUT[id]; }
   function syncModalSold(){
@@ -3697,8 +3697,8 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
   })();
   document.getElementById("waFab").href = waLink("Hi G&E! I have a question.");
   document.getElementById("year").textContent = new Date().getFullYear();
-  /* Hidden entrance to the admin page: tap the © line in the footer 5 times within 3 seconds.
-     The admin page is still protected by its own password. */
+  /* Hidden entrance to Studio (where the shop is managed): tap the © line in the footer 5 times
+     within 3 seconds. Studio asks for its own sign-in and password. */
   (function(){
     var spot = document.getElementById("year").parentNode, taps = [];
     spot.style.userSelect = "none"; spot.style.webkitUserSelect = "none";
@@ -3706,7 +3706,7 @@ Please turn JavaScript on in your browser and refresh, or order straight from us
     spot.addEventListener("click", function(){
       var now = Date.now();
       taps = taps.filter(function(t){ return now - t < 3000; }); taps.push(now);
-      if(taps.length >= 5){ taps = []; window.location.href = "/admin.html"; }
+      if(taps.length >= 5){ taps = []; window.location.href = "https://gande-studio.vercel.app/ge"; }
     });
   })();
   renderFeatured();
